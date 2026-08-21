@@ -1,0 +1,10 @@
+node_modules/
+dist/
+dist-electron/
+release/
+*.log
+.DS_Store
+*.tsbuildinfo
+assets/era-flugtag/_work/qa/
+__pycache__/
+*.pyc

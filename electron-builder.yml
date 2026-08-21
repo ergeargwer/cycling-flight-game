@@ -1,0 +1,24 @@
+appId: com.smartcycling.cyclingflightgame
+productName: 智慧騎行飛行威脅模式
+directories:
+  output: release
+
+files:
+  - dist/**
+  - dist-electron/**
+  - assets/**
+
+linux:
+  target:
+    - target: AppImage
+      arch: arm64
+  category: Game
+
+win:
+  target:
+    - target: nsis
+      arch: x64
+
+nsis:
+  oneClick: false
+  allowToChangeInstallationDirectory: true
