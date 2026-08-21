@@ -1,5 +1,9 @@
 # 部署網頁版（模擬模式）到 GitHub Pages
 # Electron / BLE 僅限本機；線上以瀏覽器 + 模擬功率遊玩
+#
+# 目前發布帳號的 OAuth 權杖沒有 workflow 範圍，此檔無法推上 GitHub。
+# 線上改由 scripts/publish-pages.sh 推 gh-pages 分支。
+# 權杖補上 workflow 範圍後，可把本檔恢復為正式 CI。
 
 name: Deploy GitHub Pages
 
