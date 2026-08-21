@@ -22,7 +22,7 @@
   [`?vehicle=cardboard-biplane&screen=flight&route=debug-loop`](https://ergeargwer.github.io/cycling-flight-game/?vehicle=cardboard-biplane&screen=flight&route=debug-loop)
 - 素材規格：[docs/asset-spec.md](docs/asset-spec.md)
 - 進度存檔：[docs/progress-2026-08-21.md](docs/progress-2026-08-21.md)
-- 部署：`scripts/publish-pages.sh` 推 `gh-pages` 分支（OAuth 暫無 workflow 範圍，Actions 檔見 `.github/workflows/` 本機副本）
+- 部署：`scripts/publish-pages.sh` 推 `gh-pages` 分支。Actions 工作流程備份：[docs/github-deploy-pages.yml](docs/github-deploy-pages.yml)
 
 全新獨立專案，不是 [cycling-chase-game](https://github.com/ergeargwer/cycling-chase-game) 的分支。技術棧與 BLE FTMS、現代／復古風格切換沿用該專案慣例；內容層改為可擴充的 **Era**。
 
