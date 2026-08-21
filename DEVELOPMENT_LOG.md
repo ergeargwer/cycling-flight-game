@@ -6,7 +6,7 @@
 | 暫名 | cycling-flight-game |
 | 技術棧（預定） | TypeScript · PixiJS v8 · Electron · Vite · BLE FTMS（`@abandonware/noble`） |
 | 記錄日期 | 2026-08-21 起 |
-| 狀態 | 骨架可跑 · flugtag 初版已接入 · 已發布 GitHub／Pages |
+| 狀態 | 骨架可跑 · flugtag 0.1.x 側視循環 sheet · 已發布 GitHub／Pages |
 | GitHub | https://github.com/ergeargwer/cycling-flight-game |
 | 線上試玩 | https://ergeargwer.github.io/cycling-flight-game/ |
 | 需求來源 | [cycling-flight-game-prompt.md](./cycling-flight-game-prompt.md) |
@@ -38,9 +38,10 @@ Electron + Vite + TypeScript、型別與 registry、兩檔 sinkBoost、高度狀
 
 詳記：[docs/dev-log-2026-08-21-skeleton.md](./docs/dev-log-2026-08-21-skeleton.md)
 
-### 階段 2：flugtag 素材（2026-08-21，完成初版）
+### 階段 2：flugtag 素材（2026-08-21，完成初版；同日 0.1.x 補強）
 
-canonical 圖 + 關鍵幀 + `tools/pack_assets.py` 產出 modern／retro sheet，已接入 `flight-scene`。影片擷幀因 API 限制未走成。缺陷見 [docs/dev-log-2026-08-21-assets.md](./docs/dev-log-2026-08-21-assets.md)。
+初版：canonical + 整格旋轉假裝動畫。  
+0.1.x：純側視循環幀、`pack_cycles.py` 對齊錨點、modern 攻擊 6 幀、個別 fps。詳見 [docs/dev-log-2026-08-21-assets.md](./docs/dev-log-2026-08-21-assets.md)。
 
 ---
 

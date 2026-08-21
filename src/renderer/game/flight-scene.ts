@@ -13,6 +13,13 @@ function sheetFrames(sheet: PIXI.Texture, frames: FrameRect[]): PIXI.Texture[] {
   }))
 }
 
+/** 僅播放速度。不改變高度／路段／威脅觸發。 */
+function spriteFps(id: string, kind: 'cruise' | 'dive' | 'omen' | 'attack'): number {
+  if (id === 'cardboard-biplane') return 12
+  if (id === 'dog' && kind === 'omen') return 10
+  return 8
+}
+
 export class FlightScene extends PIXI.Container {
   private app: PIXI.Application
   private state: FlightState
@@ -146,11 +153,15 @@ export class FlightScene extends PIXI.Container {
     }
     this.assetsOk = loaded.length > 0
 
-    const makeAnim = (ref: SpriteSheetRef): PIXI.AnimatedSprite | null => {
+    const makeAnim = (
+      ref: SpriteSheetRef,
+      id: string,
+      kind: 'cruise' | 'dive' | 'omen' | 'attack',
+    ): PIXI.AnimatedSprite | null => {
       const tex = PIXI.Assets.get(ref.src) as PIXI.Texture | undefined
       if (!tex || ref.frames.length === 0) return null
       const spr = new PIXI.AnimatedSprite(sheetFrames(tex, ref.frames))
-      spr.animationSpeed = 8 / 60
+      spr.animationSpeed = spriteFps(id, kind) / 60
       spr.loop = true
       spr.anchor.set(0.5, 1)
       spr.play()
@@ -163,11 +174,11 @@ export class FlightScene extends PIXI.Container {
       return spr
     }
 
-    this.vehicleSprite = makeAnim(s.vehicle.assets.cruise[style])
-    this.vehicleDiveSprite = makeAnim(s.vehicle.assets.dive[style])
+    this.vehicleSprite = makeAnim(s.vehicle.assets.cruise[style], s.vehicle.id, 'cruise')
+    this.vehicleDiveSprite = makeAnim(s.vehicle.assets.dive[style], s.vehicle.id, 'dive')
     if (th) {
-      this.omenSprite = makeAnim(th.omen[style])
-      this.attackSprite = makeAnim(th.attack[style])
+      this.omenSprite = makeAnim(th.omen[style], th.id, 'omen')
+      this.attackSprite = makeAnim(th.attack[style], th.id, 'attack')
     }
   }
 
@@ -218,11 +229,15 @@ export class FlightScene extends PIXI.Container {
     const th = this.state.threat
     const style = this.state.visualStyle
     if (!th) return
-    const makeAnim = (ref: SpriteSheetRef): PIXI.AnimatedSprite | null => {
+    const makeAnim = (
+      ref: SpriteSheetRef,
+      id: string,
+      kind: 'cruise' | 'dive' | 'omen' | 'attack',
+    ): PIXI.AnimatedSprite | null => {
       const tex = PIXI.Assets.get(ref.src) as PIXI.Texture | undefined
       if (!tex || ref.frames.length === 0) return null
       const spr = new PIXI.AnimatedSprite(sheetFrames(tex, ref.frames))
-      spr.animationSpeed = 8 / 60
+      spr.animationSpeed = spriteFps(id, kind) / 60
       spr.loop = true
       spr.anchor.set(0.5, 1)
       spr.play()
@@ -230,8 +245,8 @@ export class FlightScene extends PIXI.Container {
       if (style === 'retro') spr.scale.set(Math.max(1, Math.round(spr.scale.y)))
       return spr
     }
-    this.omenSprite = makeAnim(th.omen[style])
-    this.attackSprite = makeAnim(th.attack[style])
+    this.omenSprite = makeAnim(th.omen[style], th.id, 'omen')
+    this.attackSprite = makeAnim(th.attack[style], th.id, 'attack')
     if (this.omenSprite) this.world.addChild(this.omenSprite)
     if (this.attackSprite) this.world.addChild(this.attackSprite)
   }

@@ -14,7 +14,7 @@ export function threatSheets(
   kind: 'omen' | 'attack',
 ): StyledSheets {
   const row = kind === 'omen' ? 0 : 1
-  const modernCount = kind === 'omen' ? 6 : 3
+  const modernCount = 6
   const retroCount = kind === 'omen' ? 6 : 3
   const file = `${threatId}.png`
   return {
