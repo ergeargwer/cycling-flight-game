@@ -2,6 +2,11 @@
   "name": "cycling-flight-game",
   "version": "0.1.0",
   "description": "智慧騎行 飛行威脅模式",
+  "homepage": "https://ergeargwer.github.io/cycling-flight-game/",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/ergeargwer/cycling-flight-game.git"
+  },
   "main": "dist-electron/main/index.js",
   "scripts": {
     "predev": "tsc -p tsconfig.electron.json",

@@ -6,7 +6,9 @@
 | 暫名 | cycling-flight-game |
 | 技術棧（預定） | TypeScript · PixiJS v8 · Electron · Vite · BLE FTMS（`@abandonware/noble`） |
 | 記錄日期 | 2026-08-21 起 |
-| 狀態 | 骨架可跑 · flugtag modern／retro 初版已接入（2026-08-21 存檔） |
+| 狀態 | 骨架可跑 · flugtag 初版已接入 · 已發布 GitHub／Pages |
+| GitHub | https://github.com/ergeargwer/cycling-flight-game |
+| 線上試玩 | https://ergeargwer.github.io/cycling-flight-game/ |
 | 需求來源 | [cycling-flight-game-prompt.md](./cycling-flight-game-prompt.md) |
 | 對照專案 | `/home/sweet/.gemini/antigravity/scratch/cycling-chase-game` |
 

@@ -12,6 +12,7 @@
 | [dev-log-2026-08-21-skeleton.md](./dev-log-2026-08-21-skeleton.md) | 骨架實作 | 已記錄 |
 | [dev-log-2026-08-21-assets.md](./dev-log-2026-08-21-assets.md) | flugtag 素材 | 已記錄 |
 | [progress-2026-08-21.md](./progress-2026-08-21.md) | 進度存檔／還原點 | 2026-08-21 |
+| [dev-log-2026-08-21-publish.md](./dev-log-2026-08-21-publish.md) | GitHub／Pages 發布 | 已記錄 |
 
 原始需求：[../cycling-flight-game-prompt.md](../cycling-flight-game-prompt.md)  
 滾動歷程：[../DEVELOPMENT_LOG.md](../DEVELOPMENT_LOG.md)
