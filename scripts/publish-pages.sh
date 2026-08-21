@@ -4,8 +4,9 @@ set -euo pipefail
 ROOT="$(cd "$(dirname "$0")/.." && pwd)"
 cd "$ROOT"
 
-VITE_BASE="${VITE_BASE:-/cycling-flight-game/}"
+export VITE_BASE="${VITE_BASE:-/cycling-flight-game/}"
 npm run build:web
+rm -rf dist/assets/era-flugtag/_work
 touch dist/.nojekyll
 cp dist/index.html dist/404.html
 
